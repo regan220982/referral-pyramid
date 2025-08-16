@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Referral & Upgrade Plan</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121a2b;
+      --muted: #8ba3c7;
+      --text: #e6eefc;
+      --accent: #51c4d3;
+      --accent-2: #7cf29c;
+      --danger: #ff7a7a;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: radial-gradient(1200px 700px at 20% -10%, #1b2a4a 0%, #0b1220 60%); color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 18px 64px; }
+
+    .hero { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .hero h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: .2px; }
+    .hero p { margin: 8px 0 0; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 22px; }
+    .card { grid-column: span 12; background: var(--card); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.08); padding: 20px; box-shadow: var(--shadow); }
+    @media (min-width: 900px) {
+      .card.half { grid-column: span 6; }
+    }
+    .card h2 { margin: 0 0 12px; font-size: 22px; }
+    .muted { color: var(--muted); }
+
+    .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .pill { background: rgba(255,255,255,.06); padding: 8px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.1); }
+    .pill b { color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px dashed rgba(255,255,255,.08); }
+    th { color: #cfe3ff; font-weight: 600; }
+    tr:hover td { background: rgba(255,255,255,.03); }
+
+    .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); position: relative; overflow: hidden; }
+    .bar > span { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+    .levels-grid { display: grid; gap: 12px; }
+    .level-row { display: grid; gap: 8px; align-items: center; }
+    .level-row .nodes { display: grid; gap: 6px; grid-auto-flow: column; grid-auto-columns: minmax(70px, 1fr); }
+    .node { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 8px; text-align: center; font-size: 12px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn { appearance: none; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 600; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #04202b; cursor: pointer; box-shadow: var(--shadow); }
+    .btn.secondary { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid rgba(255,255,255,.12); }
+
+    .foot { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+    code { background: rgba(255,255,255,.06); padding: 2px 6px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>Referral & Upgrade Plan</h1>
+      <p>Join with <b>₹100</b> → Refer <b>3</b> → Earn ₹300 → Upgrade to <b>₹200</b> (keep ₹100). Upgrades then <b>double each time</b>: <em>200 → 400 → 800 → 1600 → 3200 → …</em></p>
+      <div class="actions">
+        <button class="btn" id="downloadCsvBtn">Download 5,000‑row CSV</button>
+        <button class="btn secondary" id="copyFactsBtn">Copy key points</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="card half">
+        <h2>Plan Summary</h2>
+        <div class="levels">
+          <span class="pill"><b>Entry</b> ₹100</span>
+          <span class="pill"><b>Refs</b> 3 per person</span>
+          <span class="pill"><b>First payout</b> ₹300</span>
+          <span class="pill"><b>Upgrade</b> ₹200 (keep ₹100)</span>
+          <span class="pill"><b>Doubling</b> 200 → 400 → 800 → 1600 → …</span>
+          <span class="pill"><b>Participants</b> 5,000</span>
+        </div>
+        <p class="muted" style="margin-top:10px">Structure fills down to 7 full levels (0–7) and a partial level 8 under a 3‑referral tree.</p>
+      </article>
+
+      <article class="card half">
+        <h2>Upgrade Depth by Level</h2>
+        <table id="levelsTable">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Members</th>
+              <th>Guaranteed Upgrades</th>
+              <th>Path</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>Quick Calculator</h2>
+        <p class="muted">Enter your level to see guaranteed upgrades and the path for a 3‑referral tree capped at 5,000 participants.</p>
+        <div class="actions">
+          <input id="levelInput" type="number" min="0" step="1" placeholder="e.g. 3" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;">
+          <button class="btn" id="calcBtn">Calculate</button>
+          <span id="calcOut" class="muted" style="margin-left:8px"></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Pyramid (first 5 levels preview)</h2>
+        <p class="muted">This is a compact preview. For a full interactive tree, import the CSV into a diagram tool or build a SmartArt Org Chart.</p>
+        <div id="pyramid" class="levels-grid"></div>
+      </article>
+    </div>
+
+    <p class="foot">Tip: You can deploy this single file on GitHub Pages. Create a repo, add <code>index.html</code>, enable Pages, and your site goes live.</p>
+  </div>
+
+  <script>
+    // -------- Core parameters --------
+    const TOTAL = 5000;
+    const B = 3; // branching factor
+
+    function membersPerLevel(total, b) {
+      const arr = []; let cum = 0; let L = 0;
+      while (cum < total) {
+        const want = L === 0 ? 1 : Math.pow(b, L);
+        const add = Math.min(want, total - cum);
+        arr.push(add); cum += add; L++;
+      }
+      return arr; // length = last level index + 1
+    }
+
+    const members = membersPerLevel(TOTAL, B);
+    const lastIdx = members.length - 1; // partial or full
+    const fullLastIdx = members[lastIdx] === Math.pow(B, lastIdx) ? lastIdx : lastIdx - 1; // last fully populated level index
+
+    function guaranteedUpgrades(level) {
+      return Math.max(0, fullLastIdx - level);
+    }
+
+    function upgradePath(n) {
+      const path = [];
+      for (let i = 0; i < n; i++) path.push(200 * Math.pow(2, i));
+      return path;
+    }
+
+    // -------- Populate levels table --------
+    const tbody = document.querySelector('#levelsTable tbody');
+    members.forEach((cnt, L) => {
+      const ups = guaranteedUpgrades(L);
+      const tr = document.createElement('tr');
+      const tdL = document.createElement('td'); tdL.textContent = L;
+      const tdM = document.createElement('td'); tdM.textContent = cnt.toLocaleString();
+      const tdU = document.createElement('td'); tdU.textContent = ups;
+      const tdP = document.createElement('td');
+      tdP.textContent = ups ? upgradePath(ups).join(' → ') : '–';
+      tr.append(tdL, tdM, tdU, tdP);
+      tbody.appendChild(tr);
+    });
+
+    // -------- Calculator --------
+    const levelInput = document.getElementById('levelInput');
+    const calcBtn = document.getElementById('calcBtn');
+    const calcOut = document.getElementById('calcOut');
+    calcBtn.addEventListener('click', () => {
+      const L = parseInt(levelInput.value, 10);
+      if (Number.isNaN(L) || L < 0) { calcOut.textContent = 'Enter a valid level ≥ 0'; return; }
+      if (L > lastIdx) { calcOut.textContent = `Level ${L} is beyond current depth (${lastIdx}).`; return; }
+      const ups = guaranteedUpgrades(L);
+      const path = ups ? upgradePath(ups).join(' → ') : '–';
+      const mem = members[L];
+      calcOut.textContent = `Level ${L}: ${mem.toLocaleString()} member(s), guaranteed upgrades: ${ups}, path: ${path}`;
+    });
+
+    // -------- Pyramid preview (first 5 levels) --------
+    const previewLevels = Math.min(5, members.length);
+    const pyr = document.getElementById('pyramid');
+    for (let L = 0, id = 1; L < previewLevels; L++) {
+      const row = document.createElement('div'); row.className = 'level-row';
+      const label = document.createElement('div'); label.className = 'muted';
+      label.textContent = `Level ${L}`; row.appendChild(label);
+      const nodes = document.createElement('div'); nodes.className = 'nodes';
+      const count = Math.min(members[L], Math.pow(B, L));
+      for (let i = 0; i < count; i++) {
+        const node = document.createElement('div'); node.className = 'node';
+        const ups = guaranteedUpgrades(L);
+        const seq = ups ? upgradePath(ups).join('→') : '';
+        node.textContent = `P${id++}${seq ? ` ( ${seq} )` : ''}`;
+        nodes.appendChild(node);
+      }
+      row.appendChild(nodes); pyr.appendChild(row);
+    }
+
+    // -------- CSV generation (5,000 rows) --------
+    function generateCsv(total = TOTAL, b = B) {
+      const levels = membersPerLevel(total, b);
+      const last = levels.length - 1;
+      const fullLast = levels[last] === Math.pow(b, last) ? last : last - 1;
+      const gu = L => Math.max(0, fullLast - L);
+      const upSeq = L => {
+        const n = gu(L); const arr = []; for (let i = 0; i < n; i++) arr.push(200 * Math.pow(2, i));
+        return arr.length ? `(${arr.join(' → ')})` : '-';
+      };
+
+      let rows = [['Person','Parent','Level','Upgrades']];
+      const parents = new Array(total).fill('');
+      const levelsIdx = new Array(total).fill(0);
+      parents[0] = ''; levelsIdx[0] = 0; // root
+      let q = [0]; let idx = 1;
+      while (q.length && idx < total) {
+        const cur = q.shift();
+        for (let k = 0; k < b && idx < total; k++) {
+          parents[idx] = `P${cur+1}`;
+          levelsIdx[idx] = levelsIdx[cur] + 1;
+          q.push(idx); idx++;
+        }
+      }
+      for (let i = 0; i < total; i++) {
+        rows.push([`P${i+1}`, parents[i], levelsIdx[i], upSeq(levelsIdx[i])]);
+      }
+      return rows.map(r => r.map(v => String(v).replace(/"/g,'""')).map(v => /[,"]/.test(v)?`"${v}"`:v).join(',')).join('\n');
+    }
+
+    function download(filename, text) {
+      const blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+      const csv = generateCsv();
+      download('referral_pyramid_5000.csv', csv);
+    });
+
+    // -------- Copy key points --------
+    document.getElementById('copyFactsBtn').addEventListener('click', async () => {
+      const text = `Referral & Upgrade Plan\n\nJoin with ₹100 → Refer 3 → Earn ₹300 → Upgrade to ₹200 (keep ₹100).\nGuaranteed upgrades by level (0..7 full; 8 partial):\n${members.map((m,L)=>`Level ${L}: members=${m}, upgrades=${guaranteedUpgrades(L)}, path=${guaranteedUpgrades(L)?upgradePath(guaranteedUpgrades(L)).join(' → '):'–'}`).join('\n')}`;
+      try { await navigator.clipboard.writeText(text); alert('Key points copied!'); } catch { alert('Copy failed.'); }
+    });
+  </script>
+</body>
+</html>
